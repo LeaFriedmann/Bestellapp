@@ -1,0 +1,80 @@
+
+/* general */
+
+.palanquin-thin {
+    font-family: "Palanquin", sans-serif;
+    font-weight: 100;
+    font-style: normal;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+    box-sizing: border-box;
+    text-decoration: none;
+    position: relative;
+    list-style: none;
+    font-size: inherit;
+    color: inherit;
+    font-family: inherit;
+    background: initial;
+    border: initial;
+}
+
+/* header */
+
+header{
+    height: 128px;
+    width: 100%;
+    background-color: #E76C1F;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 80px;
+
+    img{
+        height: 40px;
+    }
+}
+
+main{
+    font-family: "Palanquin", sans-serif;
+
+    #hero{
+        height: 100vdh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        #hero-img-section{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 600px;
+
+            #hero-img{
+                width: 1440px;
+                height: 508px;
+            }
+            #burger-logo{
+                width: 200px;
+                position: absolute;
+                top: 380px;
+            }
+        }
+
+        #headerStartPage{
+            text-align: center;
+            font-size: 24px;
+            font-weight: 700;
+            
+            #headerImgStartPage{
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                padding-bottom: 8px;
+            }
+        }
+    }
+}

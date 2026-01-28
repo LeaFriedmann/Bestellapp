@@ -42,7 +42,6 @@ main{
     font-family: "Palanquin", sans-serif;
 
     #hero{
-        height: 100vdh;
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -54,8 +53,7 @@ main{
             height: 600px;
 
             #hero-img{
-                width: 1440px;
-                height: 508px;
+                object-fit: contain;
             }
             #burger-logo{
                 width: 200px;
@@ -68,11 +66,12 @@ main{
             text-align: center;
             font-size: 24px;
             font-weight: 700;
-            
+
             #headerImgStartPage{
                 display: flex;
                 justify-content: center;
                 align-items: center;
+                gap: 16px;
                 padding-bottom: 8px;
             }
         }

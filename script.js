@@ -1,4 +1,3 @@
-
 // #region class
 
 class Meal {
@@ -10,15 +9,138 @@ class Meal {
     ingredients = "defaultIngredients";
     inBasket = false;
     inBasketCounter = 0;
-    iconAddToBasket = "defaultIcon";
+    iconAddToBasket = "<img src='./assets/icons/add-to-basket-default.png' alt='Button add to basket'>";
 
-    constructor(newImg, newHeader, newPrice, newIngredients, newInBasket,){
+    constructor(newImg, newHeader, newPrice, newIngredients) {
         this.img = newImg;
         this.header = newHeader;
         this.price = newPrice;
         this.ingredients = newIngredients;
-        this.inBasket = newInBasket;
+    }
+}
+
+class FoodCategory{
+    img = "defaultImg";
+    category = "defaultCategory";
+
+    constructor(newImg, newCategory){
+        this.img = newImg;
+        this.category = newCategory;
     }
 }
 
 // #endregion
+
+// #region variables
+
+const menuBurger = [
+    new Meal(
+        "src='./assets/img/burger-veggie.png' alt='Veggie-Burger'",
+        "Veggie-Burger",
+        16.9,
+        "Mixed green Salad, Tomatoes, Edamame, Mushrooms"
+    ),
+    new Meal(
+        "src='./assets/img/burger-all-meat.png' alt='Burger all meat'",
+        "All-Meat-Burger",
+        15.9,
+        "Beef, Bacon, Dill Pickles, Smoked cheese, Ketchup, BBQ sauce"
+    ),
+    new Meal(
+        "src='./assets/img/burger-beef.png' alt='Bureger Beef'",
+        "Beef-Burger",
+        14.9,
+        "Beef, Cheese, Tomatoes, Lettuce, Onion",
+    ),
+    new Meal(
+        "src='./assets/img/burger-chicken.png' alt='Burger Chicken'",
+        "Chicken-Burger",
+        15.9,
+        "Chicken, Cheese, Tomatoes, Lettuce, Onion, Bell peppper"
+    )
+];
+
+const menuPizza = [
+    new Meal(
+        "src='./assets/img/pizza-chorizo.png' alt='Pizza Chorizo'",
+        "Pizza Chorizo",
+        13.9,
+        "Tomatoe slices, Mozzarella, Chorizo",
+    ),
+    new Meal(
+        "src='./assets/img/pizza-fromaggi.png' alt='Pizza Quattro Fromaggi'",
+        "Pizza Quaddro Fromaggi",
+        14.9,
+        "Mozzarela, Gorgonzola, Fontina, Parmigiano Reggiano"
+    ),
+    new Meal(
+        "src='./assets/img/pizza-funghi.png' alt='Pizza Funghi'",
+        "Pizza Funghi",
+        12.9,
+        "Red onion, Olives, Mushrooms, Mozzarella"
+    ),
+    new Meal(
+        "src='./assets/img/pizza-margherita.png' alt='Pizza Margherita'",
+        "Pizza Margherita",
+        12.9,
+        "Tomato sauce, Mozzarella"
+    )
+];
+
+const menuSalad = [
+    new Meal(
+        "src='./assets/img/salad-beef-arugula.png' alt='Salad-Beef-Arugula'",
+        "Salad Beef-Arugula",
+        16.9,
+        "Beef, Arugula, Field salad"
+    ),
+    new Meal(
+        "src='./assets/img/salad-mini-green.png' alt='Salad-mini-green'",
+        "Mini green Salad",
+        7.9,
+        "Green Salad, Cucumber, carrots"
+    ),
+    new Meal(
+        "src='./assets/img/salad-sea-food.png' alt='Salad-Sea-Food'",
+        "Salad Sea-Food",
+        16.9,
+        "Mixed greens, Tomatoes, Mussels, Shrimp"
+    ),
+    new Meal(
+        "src='./assets/img/salat-vegan.png' alt='Salad-Vegan'",
+        "Salad-Vegan",
+        14.9,
+        "Green Salad, Tomatoes, Cucumber, Edamame, Tofu, Peanuts"
+        )
+];
+
+const allMeals = [menuBurger, menuPizza, menuSalad];
+
+const foodCategorys = [
+    new FoodCategory("src='./assets/icons/burger-icon.png' alt='Burger-icon'", "Burger"),
+    new FoodCategory("src='./assets/icons/pizza-icon.png' alt='Pizza-icon'", "Pizza"),
+    new FoodCategory("src='./assets/icons/salad-icon.png' alt='Salad-icon'", "Salad")
+]
+
+function renderMenu(){
+
+    // sektion in der alle Kategoriel + Gerichte sind
+    const sectionMenu = document.getElementById("sectionMenu");
+    sectionMenu.innerHTML = "";
+
+    // rendert eine Kategorie (header mit icon und Überschrift), bis foodCategorys vorbei ist
+    for (let indexCategory = 0; indexCategory < foodCategorys.length; indexCategory++) {
+        sectionMenu.innerHTML += templateSectionMenu(indexCategory);
+
+        // sektion die in im vorherigen Schritt gerendert wurde, in die alle Gerichte der Kategorie im nächten Schritt
+        //  gerendert werden
+        const menuSectionPart = document.getElementById("mealsFoodCategory" + indexCategory);
+        menuSectionPart.innerHTML = "";
+
+        // rendert alle Gerichte in einer Kategorie (indexCategory), indexMeal ist index des Gerichts
+        for (let indexMeal = 0; indexMeal < allMeals[indexCategory].length; indexMeal++) {
+            menuSectionPart.innerHTML += templateMeal(indexCategory, indexMeal);
+            
+        }
+    }
+}

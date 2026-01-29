@@ -159,13 +159,14 @@ function renderBasket(){
     for (let indexCategory = 0; indexCategory < allMeals.length; indexCategory++) {
 
         for (let indexMeal = 0; indexMeal < allMeals[indexCategory].length; indexMeal++) {
-            if (allMeals[indexCategory][indexMeal]) {
-                basketSections.innerHTML += templateBasket;
+            if (allMeals[indexCategory][indexMeal].inBasket == true) {
+                basketSections.innerHTML += templateBasket(indexCategory, indexMeal);
             }
             
         }
         
     }
+    openDialog();
 };
 
 // #endregion
@@ -178,7 +179,8 @@ function addToBasket(indexCategory, indexMeal){
         allMeals[indexCategory][indexMeal].inBasketCounter += 1;
     }
     else{
-        allMeals[indexCategory][indexMeal].inBasket == true;
+        allMeals[indexCategory][indexMeal].inBasket = true;
+        allMeals[indexCategory][indexMeal].inBasketCounter += 1;
     }
 
     renderBasket();

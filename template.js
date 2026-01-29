@@ -20,7 +20,7 @@ function templateMeal(indexCategory, indexMeal){
                 <h2>${allMeals[indexCategory][indexMeal].header}</h2>
                 <h2>${allMeals[indexCategory][indexMeal].price} €</h2>
                 <p>${allMeals[indexCategory][indexMeal].ingredients}</p>
-                <button onclick="addToBasket(indexCategory, indexMeal)">${allMeals[indexCategory][indexMeal].iconAddToBasket}</button>
+                <button onclick="addToBasket(${indexCategory} , ${indexMeal})">${allMeals[indexCategory][indexMeal].iconAddToBasket}</button>
             </div>
         </div>
     </section>
@@ -38,7 +38,7 @@ function templateBasket(indexCategory, indexMeal){
                 <div>
                     <button>-</button>
                     <p>${allMeals[indexCategory][indexMeal].inBasketCounter}</p>
-                    <button onclick="addToBasket(indexCategory, indexMeal)">+</button>
+                    <button onclick="addToBasket([indexCategory], [indexMeal])">+</button>
                 </div>
             </div>
         </section>

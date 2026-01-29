@@ -11,6 +11,8 @@ class Meal {
     inBasketCounter = 0;
     iconAddToBasket = "<img src='./assets/icons/add-to-basket-default.png' alt='Button add to basket'>";
 
+    // #endregion
+
     constructor(newImg, newHeader, newPrice, newIngredients) {
         this.img = newImg;
         this.header = newHeader;
@@ -120,7 +122,11 @@ const foodCategorys = [
     new FoodCategory("src='./assets/icons/burger-icon.png' alt='Burger-icon'", "Burger"),
     new FoodCategory("src='./assets/icons/pizza-icon.png' alt='Pizza-icon'", "Pizza"),
     new FoodCategory("src='./assets/icons/salad-icon.png' alt='Salad-icon'", "Salad")
-]
+];
+
+// #endregion
+
+// #region functions // render
 
 function renderMenu(){
 
@@ -144,3 +150,52 @@ function renderMenu(){
         }
     }
 }
+
+function renderBasket(){
+    
+    const basketSections = document.getElementById("mealsInBasket");
+    basketSections.innerHTML = "";
+
+    for (let indexCategory = 0; indexCategory < allMeals.length; indexCategory++) {
+
+        for (let indexMeal = 0; indexMeal < allMeals[indexCategory].length; indexMeal++) {
+            if (allMeals[indexCategory][indexMeal]) {
+                basketSections.innerHTML += templateBasket;
+            }
+            
+        }
+        
+    }
+};
+
+// #endregion
+
+// #region functions // basket
+
+function addToBasket(indexCategory, indexMeal){
+
+    if (allMeals[indexCategory][indexMeal].inBasket) {
+        allMeals[indexCategory][indexMeal].inBasketCounter += 1;
+    }
+    else{
+        allMeals[indexCategory][indexMeal].inBasket == true;
+    }
+
+    renderBasket();
+};
+
+// #endregion
+
+// #region functions // dialog
+
+const dialogBask = document.getElementById("dialogBasket");
+
+function openDialog(){
+    dialogBask.showModal();
+}
+
+function closeDialog(){
+    dialogBask.close();
+}
+
+// #endregion

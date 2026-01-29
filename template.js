@@ -20,9 +20,28 @@ function templateMeal(indexCategory, indexMeal){
                 <h2>${allMeals[indexCategory][indexMeal].header}</h2>
                 <h2>${allMeals[indexCategory][indexMeal].price} €</h2>
                 <p>${allMeals[indexCategory][indexMeal].ingredients}</p>
-                <button>${allMeals[indexCategory][indexMeal].iconAddToBasket}</button>
+                <button onclick="addToBasket(indexCategory, indexMeal)">${allMeals[indexCategory][indexMeal].iconAddToBasket}</button>
             </div>
         </div>
     </section>
+    `
+}
+
+function templateBasket(indexCategory, indexMeal){
+    return /*html*/`
+        <section id="${"basket" + "meal" + indexMeal + "category" + indexCategory}">
+            <div>
+                <h2>${allMeals[indexCategory][indexMeal].inBasketCounter + " x" + allMeals[indexCategory][indexMeal].header}</h2>
+                <button><img src="./assets/icons/trash-default.png" alt="icon trash"></button>
+            </div>
+            <div>
+                <div>
+                    <button>-</button>
+                    <p>${allMeals[indexCategory][indexMeal].inBasketCounter}</p>
+                    <button onclick="addToBasket(indexCategory, indexMeal)">+</button>
+                </div>
+            </div>
+        </section>
+        
     `
 }

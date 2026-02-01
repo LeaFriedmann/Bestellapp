@@ -38,10 +38,10 @@ function templateBasketEntry(indexCategory, indexMeal){
                 <div>
                     <button>-</button>
                     <p>${allMeals[indexCategory][indexMeal].inBasketCounter}</p>
-                    <button onclick="addToBasket([indexCategory], [indexMeal])">+</button>
+                    <button onclick="addToBasket(${indexCategory} , ${indexMeal})">+</button>
                 </div>
                 <div>
-                    <p>${allMeals[indexCategory][indexMeal].price} + "€"</p>
+                    <p>${allMeals[indexCategory][indexMeal].price} €</p>
                 </div>
             </div>
         </section>

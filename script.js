@@ -124,6 +124,8 @@ const foodCategorys = [
     new FoodCategory("src='./assets/icons/salad-icon.png' alt='Salad-icon'", "Salad")
 ];
 
+let totalPrice = 0;
+
 // #endregion
 
 // #region functions // render
@@ -172,16 +174,12 @@ function renderBasket(){
 
 function addToBasket(indexCategory, indexMeal){
 
-    if (allMeals[indexCategory][indexMeal].inBasket) {
-        allMeals[indexCategory][indexMeal].inBasketCounter += 1;
-    }
-    else{
-        allMeals[indexCategory][indexMeal].inBasket = true;
-        allMeals[indexCategory][indexMeal].inBasketCounter += 1;
-    }
+    allMeals[indexCategory][indexMeal].inBasket = true;
+    allMeals[indexCategory][indexMeal].inBasketCounter += 1;
 
     renderBasket();
 };
+
 
 // #endregion
 

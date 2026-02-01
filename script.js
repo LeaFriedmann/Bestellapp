@@ -154,7 +154,7 @@ function renderMenu(){
     }
 }
 
-function renderBasket(){
+function renderBasketMealSection(){
 
     const basketSections = document.getElementById("basketContent");
     basketSections.innerHTML = "";
@@ -169,6 +169,14 @@ function renderBasket(){
     }
 };
 
+function renderBasketPriceSection(){
+
+    const priceSection = document.getElementById("basketPrice");
+    priceSection.innerHTML = "";
+
+    priceSection.innerHTML = templateCalculatePrice();
+}
+
 function renderBasketCounter(indexCategory, indexMeal){
 
     const newBasketCounter = document.getElementById("inBasketCounter" + indexCategory + indexMeal);
@@ -178,7 +186,7 @@ function renderBasketCounter(indexCategory, indexMeal){
 };
 
 function changePrice(indexCategory, indexMeal){
-    
+
     const newPrice = document.getElementById("price" + indexCategory + indexMeal);
     newPrice.innerHTML = "";
 

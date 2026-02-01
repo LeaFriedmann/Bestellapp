@@ -48,3 +48,23 @@ function templateBasketEntry(indexCategory, indexMeal){
         
     `
 }
+
+function templateCalculatePrice(){
+    return /*html*/`
+        <section>
+            <div>
+                <p>Subtotal</p>
+                <p>${totalPrice}</p>
+            </div>
+            <div>
+                <p>Delivery fee</p>
+                <p>4,99€</p>
+            </div>
+        </section>
+        <div id="saparator"></div>
+        <section>
+            <div>Total</div>
+            <div>${totalPrice + 4.99} €</div>
+        </section>
+    `
+}

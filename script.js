@@ -178,10 +178,11 @@ function renderBasketCounter(indexCategory, indexMeal){
 };
 
 function changePrice(indexCategory, indexMeal){
+    
     const newPrice = document.getElementById("price" + indexCategory + indexMeal);
     newPrice.innerHTML = "";
 
-    newPrice.innerHTML = allMeals[indexCategory][indexMeal].priceCalculated;
+    newPrice.innerHTML = allMeals[indexCategory][indexMeal].priceCalculated + " €";
 }
 
 // #endregion

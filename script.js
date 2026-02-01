@@ -184,6 +184,13 @@ function inBasketCounterUp(indexCategory, indexMeal){
     allMeals[indexCategory][indexMeal].inBasketCounter += 1;
 }
 
+function inBasketCounterDown(indexCategory, indexMeal){
+
+    if (allMeals[indexCategory][indexMeal].inBasketCounter > 0) {
+        allMeals[indexCategory][indexMeal].inBasketCounter -= 1;
+    }
+}
+
 
 // #endregion
 

@@ -36,7 +36,7 @@ function templateBasketEntry(indexCategory, indexMeal){
             </div>
             <div>
                 <div>
-                    <button>-</button>
+                    <button onclick="inBasketCounterDown(${indexCategory, indexMeal})">-</button>
                     <p>${allMeals[indexCategory][indexMeal].inBasketCounter}</p>
                     <button onclick="inBasketCounterUp(${indexCategory, indexMeal})">+</button>
                 </div>

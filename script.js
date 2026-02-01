@@ -132,7 +132,7 @@ function renderMenu(){
 
     // sektion in der alle Kategoriel + Gerichte sind
     const sectionMenu = document.getElementById("sectionMenu");
-    sectionMenu.innerHTML = "";
+    // sectionMenu.innerHTML = "";
 
     // rendert eine Kategorie (header mit icon und Überschrift), bis foodCategorys vorbei ist
     for (let indexCategory = 0; indexCategory < foodCategorys.length; indexCategory++) {
@@ -152,21 +152,18 @@ function renderMenu(){
 }
 
 function renderBasket(){
-    
-    const basketSections = document.getElementById("mealsInBasket");
-    basketSections.innerHTML = "";
 
+    const basketSections = document.getElementById("basketContent");
+    basketSections.innerHTML = "";
+    
     for (let indexCategory = 0; indexCategory < allMeals.length; indexCategory++) {
 
         for (let indexMeal = 0; indexMeal < allMeals[indexCategory].length; indexMeal++) {
             if (allMeals[indexCategory][indexMeal].inBasket == true) {
-                basketSections.innerHTML += templateBasket(indexCategory, indexMeal);
+                basketSections.innerHTML += templateBasketEntry(indexCategory, indexMeal);
             }
-            
         }
-        
     }
-    openDialog();
 };
 
 // #endregion

@@ -1,7 +1,7 @@
 
 function templateSectionMenu(indexCategory){
     return /*html*/`
-        <section id="${"foodCategory" + indexCategory}">
+        <section id="${"foodCategory" + indexCategory}" class="foodCategories">
             <header>
                 <img ${foodCategorys[indexCategory].img}>
                 <h1>${foodCategorys[indexCategory].category}</h1>
@@ -27,9 +27,9 @@ function templateMeal(indexCategory, indexMeal){
     `
 }
 
-function templateBasket(indexCategory, indexMeal){
+function templateBasketEntry(indexCategory, indexMeal){
     return /*html*/`
-        <section id="${"basket" + "meal" + indexMeal + "category" + indexCategory}">
+        <section id="${"basket" + "Meal" + indexMeal + "category" + indexCategory}" class="oneMealBasket">
             <div>
                 <h2>${allMeals[indexCategory][indexMeal].inBasketCounter + " x" + allMeals[indexCategory][indexMeal].header}</h2>
                 <button><img src="./assets/icons/trash-default.png" alt="icon trash"></button>
@@ -39,6 +39,9 @@ function templateBasket(indexCategory, indexMeal){
                     <button>-</button>
                     <p>${allMeals[indexCategory][indexMeal].inBasketCounter}</p>
                     <button onclick="addToBasket([indexCategory], [indexMeal])">+</button>
+                </div>
+                <div>
+                    <p>${allMeals[indexCategory][indexMeal].price} + "€"</p>
                 </div>
             </div>
         </section>

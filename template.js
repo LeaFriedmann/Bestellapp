@@ -41,7 +41,7 @@ function templateBasketEntry(indexCategory, indexMeal){
                     <button onclick="inBasketCounterUp(${indexCategory} , ${indexMeal})">+</button>
                 </div>
                 <div>
-                    <p>${allMeals[indexCategory][indexMeal].price} €</p>
+                    <p id="${"price" + indexCategory + indexMeal}">${allMeals[indexCategory][indexMeal].price} €</p>
                 </div>
             </div>
         </section>

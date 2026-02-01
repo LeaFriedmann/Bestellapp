@@ -6,6 +6,7 @@ class Meal {
     img = "defaultImg";
     header = "defaultHeader";
     price = 0;
+    priceCalculated = 0;
     ingredients = "defaultIngredients";
     inBasket = false;
     inBasketCounter = 0;
@@ -174,6 +175,13 @@ function renderBasketCounter(indexCategory, indexMeal){
     newBasketCounter.innerHTML = "";
 
     newBasketCounter.innerHTML = allMeals[indexCategory][indexMeal].inBasketCounter;
+};
+
+function changePrice(indexCategory, indexMeal){
+    const newPrice = document.getElementById("price" + indexCategory + indexMeal);
+    newPrice.innerHTML = "";
+
+    newPrice.innerHTML = allMeals[indexCategory][indexMeal].priceCalculated;
 }
 
 // #endregion
@@ -185,13 +193,22 @@ function addToBasket(indexCategory, indexMeal){
     allMeals[indexCategory][indexMeal].inBasket = true;
     allMeals[indexCategory][indexMeal].inBasketCounter += 1;
 
+    totalPrice += allMeals[indexCategory][indexMeal].price;
+
     renderBasket();
 };
 
 function inBasketCounterUp(indexCategory, indexMeal){
+
     allMeals[indexCategory][indexMeal].inBasketCounter += 1;
 
+    // multipliziert preis des gerichts mit anzahl des Gerichts im Warenkorb und ändert den Gesamtpreis des Gerichts
+    allMeals[indexCategory][indexMeal].priceCalculated = allMeals[indexCategory][indexMeal].price * allMeals[indexCategory][indexMeal].inBasketCounter;
+
+    totalPrice += allMeals[indexCategory][indexMeal].price;
+
     renderBasketCounter(indexCategory, indexMeal);
+    changePrice(indexCategory, indexMeal);
 }
 
 function inBasketCounterDown(indexCategory, indexMeal){
@@ -199,7 +216,12 @@ function inBasketCounterDown(indexCategory, indexMeal){
     if (allMeals[indexCategory][indexMeal].inBasketCounter > 0) {
         allMeals[indexCategory][indexMeal].inBasketCounter -= 1;
 
+        allMeals[indexCategory][indexMeal].priceCalculated = allMeals[indexCategory][indexMeal].price * allMeals[indexCategory][indexMeal].inBasketCounter;
+
+        totalPrice -= allMeals[indexCategory][indexMeal].price;
+
         renderBasketCounter(indexCategory, indexMeal);
+        changePrice(indexCategory, indexMeal);
     }
 }
 

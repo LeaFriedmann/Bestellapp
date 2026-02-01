@@ -107,6 +107,11 @@ main {
         #imgBasket{
             margin-top: 56px;
         }
+
+        .oneMealBasket{
+            background-color: #FDEADC;
+            color: #363534;
+        }
     }
 }
 

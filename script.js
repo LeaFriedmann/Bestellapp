@@ -180,6 +180,10 @@ function addToBasket(indexCategory, indexMeal){
     renderBasket();
 };
 
+function inBasketCounterUp(indexCategory, indexMeal){
+    allMeals[indexCategory][indexMeal].inBasketCounter += 1;
+}
+
 
 // #endregion
 

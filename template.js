@@ -51,36 +51,38 @@ function templateBasketEntry(indexCategory, indexMeal){
 
 function templateCalculatePrice(){
     return /*html*/`
-        <section>
-            <div>
-                <p>Subtotal</p>
-                <p>${totalPrice} €</p>
-            </div>
-            <div>
-                <p>Delivery fee</p>
-                <p>4,99 €</p>
-            </div>
+        <section id="basketPriceSection">
+            <section>
+                <div>
+                    <p>Subtotal</p>
+                    <p>${totalPrice} €</p>
+                </div>
+                <div>
+                    <p>Delivery fee</p>
+                    <p>4,99 €</p>
+                </div>
+            </section>
+            <div id="saparator"></div>
+            <section>
+                <div>Total</div>
+                <div>${totalPrice + 4.99} €</div>
+            </section>
+            <button>Buy now (${totalPrice + 4.99} €)</button>
         </section>
-        <div id="saparator"></div>
-        <section>
-            <div>Total</div>
-            <div>${totalPrice + 4.99} €</div>
-        </section>
-        <button>Buy now (${totalPrice + 4.99} €)</button>
     `
 }
 
 function templateEmptyBasket(){
     return /*html*/`
-    <section id="emptyBasketContent">
-        <p>
-            Nothing here yet. Go ahead and choose something
-            delicios!
-        </p>
-        <img id="imgBasket"
-            src="./assets/icons/empty-basket.png"
-            alt="basket image"
-        />
+        <section id="emptyBasketContent">
+            <p>
+                Nothing here yet. Go ahead and choose something
+                delicios!
+            </p>
+            <img id="imgBasket"
+                src="./assets/icons/empty-basket.png"
+                alt="basket image"
+            />
         </section>
     `
 }

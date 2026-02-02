@@ -283,9 +283,12 @@ function deleteFromBasket(indexCategory, indexMeal){
     allMeals[indexCategory][indexMeal].inBasket = false;
     allMeals[indexCategory][indexMeal].inBasketCounter = 0;
     allMeals[indexCategory][indexMeal].priceCalculated = 0;
-    console.log(totalMealsInBasket);
 
     if (totalMealsInBasket < 1) {
+
+        const basketpriceSection = document.getElementById("basketPriceSection");
+        basketpriceSection.remove();
+
         renderEmptyBasket();
     }
 }

@@ -166,13 +166,15 @@ function renderEmptyBasket(){
 
     const emptyBasket = document.getElementById("basketContent");
     emptyBasket.innerHTML = templateEmptyBasket();
-}
+};
 
 function renderBasket(indexCategory, indexMeal){
 
     renderBasketMealSection(indexCategory, indexMeal);
     renderBasketPriceSection();
-}
+    renderBasketCounter(indexCategory, indexMeal);
+    changePrice(indexCategory, indexMeal);
+};
 
 function renderBasketMealSection(indexCategory, indexMeal){
 
@@ -180,13 +182,18 @@ function renderBasketMealSection(indexCategory, indexMeal){
     
     if (totalMealsInBasket < 1) {
         emptyBasket.remove();
-    }
+    };
+        
+        const basketSections = document.getElementById("basketContent");
 
-    const basketSections = document.getElementById("basketContent");
-    
-    basketSections.innerHTML += templateBasketEntry(indexCategory, indexMeal);
+        if (!allMeals[indexCategory][indexMeal].inBasket) {
+        
+            basketSections.innerHTML += templateBasketEntry(indexCategory, indexMeal);
+            allMeals[indexCategory][indexMeal].inBasket = true;
+        };
 
-    totalMealsInBasket += 1;
+            totalMealsInBasket += 1;
+
 };
 
 function renderBasketPriceSection(){
@@ -219,7 +226,6 @@ function changePrice(indexCategory, indexMeal){
 
 function addToBasket(indexCategory, indexMeal){
 
-    allMeals[indexCategory][indexMeal].inBasket = true;
     allMeals[indexCategory][indexMeal].inBasketCounter += 1;
     allMeals[indexCategory][indexMeal].priceCalculated += allMeals[indexCategory][indexMeal].price;
 

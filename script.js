@@ -119,7 +119,9 @@ const menuSalad = [
         )
 ];
 
-const allMeals = [menuBurger, menuPizza, menuSalad];
+let allMeals = [menuBurger, menuPizza, menuSalad];
+
+const allMealsDefault = allMeals;
 
 const foodCategorys = [
     new FoodCategory("src='./assets/icons/burger-icon.png' alt='Burger-icon'", "Burger"),
@@ -232,6 +234,21 @@ function changePrice(indexCategory, indexMeal){
     newPrice.innerHTML = allMeals[indexCategory][indexMeal].priceCalculated;
 };
 
+function deleteBasket(){
+
+    const wholeBasket = document.getElementById("basket");
+    wholeBasket.remove();
+    
+    allMeals = allMealsDefault;
+
+    totalPrice = 0;
+
+    totalMealsInBasket = 0;
+
+    basketIsShown = false;
+
+}
+
 // #endregion
 
 // #endregion
@@ -315,6 +332,7 @@ const dialogConfirmation = document.getElementById("dialogOrderConfirmation");
 
 function openDialog(){
     dialogConfirmation.showModal();
+    deleteBasket();
 };
 
 function closeDialog(){

@@ -54,11 +54,11 @@ function templateCalculatePrice(){
         <section>
             <div>
                 <p>Subtotal</p>
-                <p>${totalPrice}</p>
+                <p>${totalPrice} €</p>
             </div>
             <div>
                 <p>Delivery fee</p>
-                <p>4,99€</p>
+                <p>4,99 €</p>
             </div>
         </section>
         <div id="saparator"></div>
@@ -66,5 +66,6 @@ function templateCalculatePrice(){
             <div>Total</div>
             <div>${totalPrice + 4.99} €</div>
         </section>
+        <button>Buy now (${totalPrice + 4.99} €)</button>
     `
 }

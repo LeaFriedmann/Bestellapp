@@ -98,7 +98,7 @@ function templateCalculatePrice(){
                 <div>Total</div>
                 <div>${totalPrice + 4.99} €</div>
             </section>
-            <button>Buy now (${totalPrice + 4.99} €)</button>
+            <button onclick="openDialog()">Buy now (${totalPrice + 4.99} €)</button>
         </section>
     `
 };

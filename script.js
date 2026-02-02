@@ -311,14 +311,14 @@ function deleteFromBasket(indexCategory, indexMeal){
 
 // #region functions // dialog
 
-const dialogBask = document.getElementById("dialogBasket");
+const dialogConfirmation = document.getElementById("dialogOrderConfirmation");
 
 function openDialog(){
-    dialogBask.showModal();
-}
+    dialogConfirmation.showModal();
+};
 
 function closeDialog(){
-    dialogBask.close();
-}
+    dialogConfirmation.close();
+};
 
 // #endregion

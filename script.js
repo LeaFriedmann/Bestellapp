@@ -158,6 +158,14 @@ function renderMenu(){
             
         }
     }
+
+    renderEmptyBasket();
+};
+
+function renderEmptyBasket(){
+
+    const emptyBasket = document.getElementById("basketContent");
+    emptyBasket.innerHTML = templateEmptyBasket();
 }
 
 function renderBasket(indexCategory, indexMeal){
@@ -168,7 +176,7 @@ function renderBasket(indexCategory, indexMeal){
 
 function renderBasketMealSection(indexCategory, indexMeal){
 
-    const emptyBasket = document.getElementById("imgBasket");
+    const emptyBasket = document.getElementById("emptyBasketContent");
     
     if (totalMealsInBasket < 1) {
         emptyBasket.remove();
@@ -213,6 +221,7 @@ function addToBasket(indexCategory, indexMeal){
 
     allMeals[indexCategory][indexMeal].inBasket = true;
     allMeals[indexCategory][indexMeal].inBasketCounter += 1;
+    allMeals[indexCategory][indexMeal].priceCalculated += allMeals[indexCategory][indexMeal].price;
 
     totalPrice += allMeals[indexCategory][indexMeal].price;
 
@@ -227,24 +236,51 @@ function inBasketCounterUp(indexCategory, indexMeal){
     allMeals[indexCategory][indexMeal].priceCalculated = allMeals[indexCategory][indexMeal].price * allMeals[indexCategory][indexMeal].inBasketCounter;
 
     totalPrice += allMeals[indexCategory][indexMeal].price;
+    totalMealsInBasket += 1;
 
     renderBasketCounter(indexCategory, indexMeal);
     changePrice(indexCategory, indexMeal);
     renderBasketPriceSection();
-}
+};
 
 function inBasketCounterDown(indexCategory, indexMeal){
 
-    if (allMeals[indexCategory][indexMeal].inBasketCounter > 0) {
+    if (allMeals[indexCategory][indexMeal].inBasketCounter > 1) {
         allMeals[indexCategory][indexMeal].inBasketCounter -= 1;
 
         allMeals[indexCategory][indexMeal].priceCalculated = allMeals[indexCategory][indexMeal].price * allMeals[indexCategory][indexMeal].inBasketCounter;
 
         totalPrice -= allMeals[indexCategory][indexMeal].price;
+        totalMealsInBasket -= 1;
 
         renderBasketCounter(indexCategory, indexMeal);
         changePrice(indexCategory, indexMeal);
         renderBasketPriceSection();
+    }
+
+    else{
+        deleteFromBasket(indexCategory, indexMeal)
+    }
+};
+
+function deleteFromBasket(indexCategory, indexMeal){
+
+    const mealToDelete = document.getElementById("basketMeal" + indexMeal + indexCategory);
+
+    mealToDelete.remove();
+    
+    totalPrice = totalPrice - allMeals[indexCategory][indexMeal].priceCalculated;
+    renderBasketPriceSection();
+
+    totalMealsInBasket -= allMeals[indexCategory][indexMeal].inBasketCounter;
+
+    allMeals[indexCategory][indexMeal].inBasket = false;
+    allMeals[indexCategory][indexMeal].inBasketCounter = 0;
+    allMeals[indexCategory][indexMeal].priceCalculated = 0;
+    console.log(totalMealsInBasket);
+
+    if (totalMealsInBasket < 1) {
+        renderEmptyBasket();
     }
 }
 

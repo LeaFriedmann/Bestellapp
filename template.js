@@ -29,10 +29,10 @@ function templateMeal(indexCategory, indexMeal){
 
 function templateBasketEntry(indexCategory, indexMeal){
     return /*html*/`
-        <section id="${"basket" + "Meal" + indexMeal + "category" + indexCategory}" class="oneMealBasket">
+        <section id="${"basketMeal" + indexMeal + indexCategory}" class="oneMealBasket">
             <div>
                 <h2>${allMeals[indexCategory][indexMeal].inBasketCounter + " x" + allMeals[indexCategory][indexMeal].header}</h2>
-                <button><img src="./assets/icons/trash-default.png" alt="icon trash"></button>
+                <button onclick="deleteFromBasket(${indexCategory}, ${indexMeal})"><img src="./assets/icons/trash-default.png" alt="icon trash"></button>
             </div>
             <div>
                 <div>
@@ -67,5 +67,20 @@ function templateCalculatePrice(){
             <div>${totalPrice + 4.99} €</div>
         </section>
         <button>Buy now (${totalPrice + 4.99} €)</button>
+    `
+}
+
+function templateEmptyBasket(){
+    return /*html*/`
+    <section id="emptyBasketContent">
+        <p>
+            Nothing here yet. Go ahead and choose something
+            delicios!
+        </p>
+        <img id="imgBasket"
+            src="./assets/icons/empty-basket.png"
+            alt="basket image"
+        />
+        </section>
     `
 }

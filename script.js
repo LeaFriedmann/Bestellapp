@@ -133,6 +133,8 @@ let totalPrice = 0;
 
 let totalMealsInBasket = 0;
 
+let basketIsShown;
+
 // #endregion
 
 // #region functions // render
@@ -159,8 +161,17 @@ function renderMenu(){
         }
     }
 
+    renderSectionBasket();
     renderEmptyBasket();
 };
+
+function renderSectionBasket(){
+
+    const sectionBasket = document.getElementById("basketFrame");
+    sectionBasket.innerHTML = templateBasket();
+
+    basketIsShown = true;
+}
 
 function renderEmptyBasket(){
 

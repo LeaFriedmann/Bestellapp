@@ -72,6 +72,16 @@ function templateCalculatePrice(){
     `
 }
 
+function templateBasket(){
+    return /*html*/`
+        <div id="basket">
+            <h1>Your Basket</h1>
+            <section id="basketContent"></section>
+            <section id="basketPrice"></section>
+        </div>
+    `
+}
+
 function templateEmptyBasket(){
     return /*html*/`
         <section id="emptyBasketContent">

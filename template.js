@@ -1,4 +1,6 @@
 
+// #region template functions main page
+
 function templateSectionMenu(indexCategory){
     return /*html*/`
         <section id="${"foodCategory" + indexCategory}" class="foodCategories">
@@ -9,7 +11,7 @@ function templateSectionMenu(indexCategory){
             <section id="${"mealsFoodCategory" + indexCategory}"></section>
         </section>
     `
-}
+};
 
 function templateMeal(indexCategory, indexMeal){
     return /*html*/`
@@ -25,7 +27,36 @@ function templateMeal(indexCategory, indexMeal){
         </div>
     </section>
     `
-}
+};
+
+// #endregion
+
+// #region template functions basket
+
+function templateBasket(){
+    return /*html*/`
+        <div id="basket">
+            <h1>Your Basket</h1>
+            <section id="basketContent"></section>
+            <section id="basketPrice"></section>
+        </div>
+    `
+};
+
+function templateEmptyBasket(){
+    return /*html*/`
+        <section id="emptyBasketContent">
+            <p>
+                Nothing here yet. Go ahead and choose something
+                delicios!
+            </p>
+            <img id="imgBasket"
+                src="./assets/icons/empty-basket.png"
+                alt="basket image"
+            />
+        </section>
+    `
+};
 
 function templateBasketEntry(indexCategory, indexMeal){
     return /*html*/`
@@ -47,7 +78,7 @@ function templateBasketEntry(indexCategory, indexMeal){
         </section>
         
     `
-}
+};
 
 function templateCalculatePrice(){
     return /*html*/`
@@ -70,29 +101,6 @@ function templateCalculatePrice(){
             <button>Buy now (${totalPrice + 4.99} €)</button>
         </section>
     `
-}
+};
 
-function templateBasket(){
-    return /*html*/`
-        <div id="basket">
-            <h1>Your Basket</h1>
-            <section id="basketContent"></section>
-            <section id="basketPrice"></section>
-        </div>
-    `
-}
-
-function templateEmptyBasket(){
-    return /*html*/`
-        <section id="emptyBasketContent">
-            <p>
-                Nothing here yet. Go ahead and choose something
-                delicios!
-            </p>
-            <img id="imgBasket"
-                src="./assets/icons/empty-basket.png"
-                alt="basket image"
-            />
-        </section>
-    `
-}
+// #endregion

@@ -20,7 +20,7 @@ class Meal {
         this.price = newPrice;
         this.ingredients = newIngredients;
     }
-}
+};
 
 class FoodCategory{
     img = "defaultImg";
@@ -30,7 +30,7 @@ class FoodCategory{
         this.img = newImg;
         this.category = newCategory;
     }
-}
+};
 
 // #endregion
 
@@ -158,12 +158,14 @@ function renderMenu(){
         for (let indexMeal = 0; indexMeal < allMeals[indexCategory].length; indexMeal++) {
             menuSectionPart.innerHTML += templateMeal(indexCategory, indexMeal);
             
-        }
-    }
+        };
+    };
 
     renderSectionBasket();
     renderEmptyBasket();
 };
+
+// #region functions // render // basket
 
 function renderSectionBasket(){
 
@@ -171,7 +173,7 @@ function renderSectionBasket(){
     sectionBasket.innerHTML = templateBasket();
 
     basketIsShown = true;
-}
+};
 
 function renderEmptyBasket(){
 
@@ -204,7 +206,6 @@ function renderBasketMealSection(indexCategory, indexMeal){
         };
 
             totalMealsInBasket += 1;
-
 };
 
 function renderBasketPriceSection(){
@@ -213,7 +214,7 @@ function renderBasketPriceSection(){
     priceSection.innerHTML = "";
 
     priceSection.innerHTML = templateCalculatePrice();
-}
+};
 
 function renderBasketCounter(indexCategory, indexMeal){
 
@@ -229,7 +230,9 @@ function changePrice(indexCategory, indexMeal){
     newPrice.innerHTML = "";
 
     newPrice.innerHTML = allMeals[indexCategory][indexMeal].priceCalculated;
-}
+};
+
+// #endregion
 
 // #endregion
 
@@ -277,7 +280,7 @@ function inBasketCounterDown(indexCategory, indexMeal){
 
     else{
         deleteFromBasket(indexCategory, indexMeal)
-    }
+    };
 };
 
 function deleteFromBasket(indexCategory, indexMeal){
@@ -301,9 +304,8 @@ function deleteFromBasket(indexCategory, indexMeal){
         basketpriceSection.remove();
 
         renderEmptyBasket();
-    }
-}
-
+    };
+};
 
 // #endregion
 

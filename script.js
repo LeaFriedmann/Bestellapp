@@ -34,6 +34,7 @@ class FoodCategory{
 
 // #endregion
 
+
 // #region variables
 
 // #region variables // food arrays
@@ -139,13 +140,14 @@ let basketIsShown;
 
 // #endregion
 
+
 // #region functions // render
 
 function renderMenu(){
 
     // sektion in der alle Kategoriel + Gerichte sind
     const sectionMenu = document.getElementById("sectionMenu");
-    // sectionMenu.innerHTML = "";
+    sectionMenu.innerHTML = "";
 
     // rendert eine Kategorie (header mit icon und Überschrift), bis foodCategorys vorbei ist
     for (let indexCategory = 0; indexCategory < foodCategorys.length; indexCategory++) {
@@ -167,8 +169,11 @@ function renderMenu(){
     renderEmptyBasket();
 };
 
+
 // #region functions // render // basket
 
+// rendert section, in die der Warenkorb kommt
+// + setzt basketIsShown auf true
 function renderSectionBasket(){
 
     const sectionBasket = document.getElementById("basketFrame");
@@ -177,12 +182,14 @@ function renderSectionBasket(){
     basketIsShown = true;
 };
 
+//rendert was angezeigt wird, wenn Warenkorb leer ist
 function renderEmptyBasket(){
 
     const emptyBasket = document.getElementById("basketContent");
     emptyBasket.innerHTML = templateEmptyBasket();
 };
 
+// rendert kompletten Warenkorb
 function renderBasket(indexCategory, indexMeal){
 
     if (!basketIsShown) {
@@ -195,6 +202,9 @@ function renderBasket(indexCategory, indexMeal){
     changePrice(indexCategory, indexMeal);
 };
 
+// rendert ein Gericht, das zum warenkorb hinzugefügt wird, falls es noch nicht drin ist
+// + entfernt Inhalt des leeren Warenkorbs
+// + erhöht totalMealsInBasket um 1
 function renderBasketMealSection(indexCategory, indexMeal){
 
     const emptyBasket = document.getElementById("emptyBasketContent");
@@ -214,6 +224,7 @@ function renderBasketMealSection(indexCategory, indexMeal){
             totalMealsInBasket += 1;
 };
 
+// rendert die Sektion im Warenkorb, die den Preis anzeigt
 function renderBasketPriceSection(){
 
     const priceSection = document.getElementById("basketPrice");
@@ -222,6 +233,7 @@ function renderBasketPriceSection(){
     priceSection.innerHTML = templateCalculatePrice();
 };
 
+// rendert die Anzeige wie oft ein Bestimmtes Gericht im Warenkorb ist
 function renderBasketCounter(indexCategory, indexMeal){
 
     const newBasketCounter = document.getElementById("inBasketCounter" + indexCategory + indexMeal);
@@ -230,6 +242,7 @@ function renderBasketCounter(indexCategory, indexMeal){
     newBasketCounter.innerHTML = allMeals[indexCategory][indexMeal].inBasketCounter;
 };
 
+// ändert den Preis eines einzelnen Gerichts im Warenkorb (wenn sich die Anzahl erhöht oder verringert)
 function changePrice(indexCategory, indexMeal){
 
     const newPrice = document.getElementById("price" + indexCategory + indexMeal);
@@ -242,8 +255,12 @@ function changePrice(indexCategory, indexMeal){
 
 // #endregion
 
+
 // #region functions // basket
 
+// ausgelöst wenn man auf button "add to basket" klickt
+// verändert Werte des ensprechenden Gerichts: Anzahl des Gerichts im Warenkorb, kompletter Preis des Gerichts im Warenkorb
+// + erhöht den Gesamtpreis um den einzelpreis des Gerichts
 function addToBasket(indexCategory, indexMeal){  
 
     allMeals[indexCategory][indexMeal].inBasketCounter += 1;
@@ -254,6 +271,11 @@ function addToBasket(indexCategory, indexMeal){
     renderBasket(indexCategory, indexMeal);
 };
 
+// ausgelöst wenn man auf button + des Gerichts klickt
+// berechnet den Gesamtpreis des gerichts im Warenkorb
+// erhöht den Gesamtpreis um die Höhe des Gerichts
+// erhöht die Gesamt-Anzahl der Gerichte im Warenkorb
+// rendert veränderte Werte des Gerichts im Warenkorb  
 function inBasketCounterUp(indexCategory, indexMeal){
 
     allMeals[indexCategory][indexMeal].inBasketCounter += 1;
@@ -269,6 +291,9 @@ function inBasketCounterUp(indexCategory, indexMeal){
     renderBasketPriceSection();
 };
 
+// ausgelöst wenn man auf button - des Gerichts klickt
+// das gleichte wie bei inBasketcounterUp, nur dass sich die werte verringern
+// wenn man auf - drückt wenn das Gericht nur nocht 1x im Warenkorb ist, wird das Gericht aus dem Waraenkorb gelöscht
 function inBasketCounterDown(indexCategory, indexMeal){
 
     if (allMeals[indexCategory][indexMeal].inBasketCounter > 1) {
@@ -289,6 +314,12 @@ function inBasketCounterDown(indexCategory, indexMeal){
     };
 };
 
+// ausgelöst wenn man auf - drückt und nur noch ein gericht im warenkorb ist, oder wenn man auf Mülleimer button klickt
+// entfernt die section in der sich das entsprechende Gericht befindet
+// zieht gesamtpreis des gerichts vom Gesamtpreis ab und renert Preis-section
+// verringert Gesamtanzahl der Gerichte im Warenkorb um die Anzahl der entsprechenden Gerichts das entfernt wird
+// setzt werte des objects zurück
+// fügt Inhalt des leeren warenkorbs hinzu, falls die Gesamtamzahl der gerichte bei 0 ist
 function deleteFromBasket(indexCategory, indexMeal){
 
     const mealToDelete = document.getElementById("basketMeal" + indexMeal + indexCategory);
@@ -313,6 +344,11 @@ function deleteFromBasket(indexCategory, indexMeal){
     };
 };
 
+// ausgelöst wenn sich Bestellbestätigung öffnet
+// entfernt komplette Warenkorb-section
+// weist allMeals die default werte zu
+// setzt Gesamtpreis und Gesamtanzhl der gerichte im Warenkorb auf 0
+// weist basketIsShown false zu
 function deleteBasket(){
 
     const wholeBasket = document.getElementById("basket");
@@ -329,16 +365,21 @@ function deleteBasket(){
     basketIsShown = false;
 };
 
+// ändert number format von . zu ,
 function changeNumberFormat(number){
     return new Intl.NumberFormat("de-DE").format(number);
 };
 
 // #endregion
 
+
 // #region functions // dialog
 
 const dialogConfirmation = document.getElementById("dialogOrderConfirmation");
 
+// ausgelöst bei klick auf bestellen
+// öffnet Bestell-bestätigung
+// löst funktion aus, die Warenkorb löscht
 function openDialog(){
     dialogConfirmation.showModal();
     deleteBasket();

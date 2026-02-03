@@ -1,6 +1,7 @@
 
 // #region template functions main page
 
+// template für eine menü-section
 function templateSectionMenu(indexCategory){
     return /*html*/`
         <section id="${"foodCategory" + indexCategory}" class="foodCategories">
@@ -13,6 +14,7 @@ function templateSectionMenu(indexCategory){
     `
 };
 
+// template für ein Gericht, das in die entsprechende menü-sectiongerendert wird
 function templateMeal(indexCategory, indexMeal){
     return /*html*/`
     <section id="${"category" + [indexCategory] + "Meal" + [indexMeal]}" class="singleMeal">
@@ -20,7 +22,7 @@ function templateMeal(indexCategory, indexMeal){
         <div>
             <div>
                 <h2>${allMeals[indexCategory][indexMeal].header}</h2>
-                <h2>${allMeals[indexCategory][indexMeal].price} €</h2>
+                <h2>${changeNumberFormat(allMeals[indexCategory][indexMeal].price)} €</h2>
                 <p>${allMeals[indexCategory][indexMeal].ingredients}</p>
                 <button onclick="addToBasket(${indexCategory} , ${indexMeal})">${allMeals[indexCategory][indexMeal].iconAddToBasket}</button>
             </div>
@@ -31,8 +33,10 @@ function templateMeal(indexCategory, indexMeal){
 
 // #endregion
 
+
 // #region template functions basket
 
+// template für Grungstruktur des Warenkorbs
 function templateBasket(){
     return /*html*/`
         <div id="basket">
@@ -43,6 +47,7 @@ function templateBasket(){
     `
 };
 
+// template für Inhalt der angezeigt wird, wenn Warenkorb leer ist
 function templateEmptyBasket(){
     return /*html*/`
         <section id="emptyBasketContent">
@@ -58,6 +63,7 @@ function templateEmptyBasket(){
     `
 };
 
+// template für ein Gericht, das in den Warenkorb gerendert wird
 function templateBasketEntry(indexCategory, indexMeal){
     return /*html*/`
         <section id="${"basketMeal" + indexMeal + indexCategory}" class="oneMealBasket">
@@ -80,6 +86,7 @@ function templateBasketEntry(indexCategory, indexMeal){
     `
 };
 
+// template für preis-section im Warenkorb
 function templateCalculatePrice(){
     return /*html*/`
         <section id="basketPriceSection">

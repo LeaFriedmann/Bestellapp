@@ -235,7 +235,7 @@ function changePrice(indexCategory, indexMeal){
     const newPrice = document.getElementById("price" + indexCategory + indexMeal);
     newPrice.innerHTML = "";
 
-    newPrice.innerHTML = allMeals[indexCategory][indexMeal].priceCalculated + " €";
+    newPrice.innerHTML = changeNumberFormat(allMeals[indexCategory][indexMeal].priceCalculated) + " €";
 };
 
 // #endregion
@@ -327,6 +327,10 @@ function deleteBasket(){
     totalMealsInBasket = 0;
 
     basketIsShown = false;
+};
+
+function changeNumberFormat(number){
+    return new Intl.NumberFormat("de-DE").format(number);
 };
 
 // #endregion

@@ -72,7 +72,7 @@ function templateBasketEntry(indexCategory, indexMeal){
                     <button onclick="inBasketCounterUp(${indexCategory} , ${indexMeal})">+</button>
                 </div>
                 <div>
-                    <p id="${"price" + indexCategory + indexMeal}">${allMeals[indexCategory][indexMeal].price} €</p>
+                    <p id="${"price" + indexCategory + indexMeal}">${changeNumberFormat(allMeals[indexCategory][indexMeal].price)} €</p>
                 </div>
             </div>
         </section>
@@ -86,7 +86,7 @@ function templateCalculatePrice(){
             <section>
                 <div>
                     <p>Subtotal</p>
-                    <p>${totalPrice} €</p>
+                    <p>${changeNumberFormat(totalPrice)} €</p>
                 </div>
                 <div>
                     <p>Delivery fee</p>
@@ -96,9 +96,9 @@ function templateCalculatePrice(){
             <div id="saparator"></div>
             <section>
                 <div>Total</div>
-                <div>${totalPrice + 4.99} €</div>
+                <div>${changeNumberFormat(totalPrice + 4.99)} €</div>
             </section>
-            <button onclick="openDialog()">Buy now (${totalPrice + 4.99} €)</button>
+            <button onclick="openDialog()">Buy now (${changeNumberFormat(totalPrice + 4.99)} €)</button>
         </section>
     `
 };

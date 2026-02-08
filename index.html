@@ -9,16 +9,24 @@
             href="https://fonts.googleapis.com/css2?family=Palanquin:wght@100;200;300;400;500;600;700&display=swap"
             rel="stylesheet"
         />
+        <link rel="shortcut icon" href="./assets/icons/favicon.png" type="image/x-icon">
+        <link rel="icon" href="./assets/icons/favicon.png" type="image/x-icon">
         <link rel="stylesheet" href="./style.css" />
         <script src="./template.js" defer></script>
         <script src="./script.js" defer></script>
         <title>Bestellapp</title>
     </head>
+    
     <body onload="renderMenu()">
         <header>
             <img src="./assets/icons/logo-2.png" alt="Logo Bestell-App" />
-            <img src="./assets/icons/menu-button.png" alt="menu icon" />
+            <img
+                id="menuIcon"
+                src="./assets/icons/menu-button.png"
+                alt="menu icon"
+            />
         </header>
+
         <main>
             <section id="hero">
                 <div id="hero-img-section">
@@ -47,15 +55,47 @@
                     </p>
                 </div>
             </section>
+
             <section>
-                <section id="basketFrame">
-                </section>
+                <section
+                    id="basketFrame"
+                    class="basketFrameStyle basketFrameHide"
+                ></section>
                 <section id="sectionMenu"></section>
             </section>
+
+            <section id="menuBarMobile" class="menuBarMobileStyle">
+                <img src="./assets/icons/home-default.png" alt="home Button" />
+                <img
+                    src="./assets/icons/profile-default.png"
+                    alt="profile Button"
+                />
+                <img
+                    src="./assets/icons/orders-default.png"
+                    alt="orders button"
+                />
+                <button id="basketMobile" onclick="openBasket()">
+                    <img
+                        src="./assets/icons/basket-default.png"
+                        alt="basket button"
+                    />
+                </button>
+            </section>
+
             <dialog id="dialogOrderConfirmation" closedby="any">
-                <button onclick="closeDialog()"><img src="./assets/icons/close.png" alt="close Button"></button>
+                <div>
+                    <button onclick="closeDialog()">
+                        <img
+                            src="./assets/icons/close.png"
+                            alt="close Button"
+                        />
+                    </button>
+                </div>
                 <section>
-                    <img src="./assets/icons/order-confirmed.png" alt="food delivery car">
+                    <img
+                        src="./assets/icons/order-confirmed.png"
+                        alt="food delivery car"
+                    />
                     <h1>Order confirmed!</h1>
                     <p>Your food is on the way!</p>
                 </section>

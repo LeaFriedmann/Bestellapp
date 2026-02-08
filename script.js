@@ -242,13 +242,13 @@ function renderBasketCounter(indexCategory, indexMeal){
     newBasketCounter.innerHTML = allMeals[indexCategory][indexMeal].inBasketCounter;
 };
 
-// ändert den Preis eines einzelnen Gerichts im Warenkorb (wenn sich die Anzahl erhöht oder verringert)
+//ändert den Preis eines einzelnen Gerichts im Warenkorb (wenn sich die Anzahl erhöht oder verringert)
 function changePrice(indexCategory, indexMeal){
 
     const newPrice = document.getElementById("price" + indexCategory + indexMeal);
     newPrice.innerHTML = "";
 
-    newPrice.innerHTML = changeNumberFormat(allMeals[indexCategory][indexMeal].priceCalculated) + " €";
+    newPrice.innerHTML = changeNumberFormat(allMeals[indexCategory][indexMeal].priceCalculated);
 };
 
 // #endregion
@@ -363,11 +363,35 @@ function deleteBasket(){
     totalMealsInBasket = 0;
 
     basketIsShown = false;
+
+    document.getElementById("menuBarMobile").classList.remove("hideMenuBar");
+};
+
+function addCloseButton(){
+    const closeButtonContainer = document.getElementById("buttonCloseContainer");
+    closeButtonContainer.innerHTML = templateCloseButtonBasket();
+};
+
+function openBasket(){
+    if (!basketIsShown) {
+        renderSectionBasket();
+        renderEmptyBasket();
+    };
+    
+    document.getElementById("basketFrame").classList.remove("basketFrameHide");
+    document.getElementById("menuBarMobile").classList.add("hideMenuBar");
+    
+    addCloseButton();
+};
+
+function closeBasket(){
+    document.getElementById("basketFrame").classList.add("basketFrameHide");
+    document.getElementById("menuBarMobile").classList.remove("hideMenuBar");
 };
 
 // ändert number format von . zu ,
 function changeNumberFormat(number){
-    return new Intl.NumberFormat("de-DE").format(number);
+    return new Intl.NumberFormat("de-DE", {style: "currency", currency: "EUR"}).format(number);
 };
 
 // #endregion

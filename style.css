@@ -27,10 +27,6 @@ button {
 
 /* header */
 
-body {
-    width: 100%;
-}
-
 header {
     height: 128px;
     width: 100%;
@@ -461,7 +457,6 @@ main {
 
                 .singleMeal {
                     width: 710px;
-                    _height: 140px;
                     background-color: #fdeadc;
                     padding: 16px;
                     display: flex;
@@ -470,18 +465,15 @@ main {
 
                     @media only screen and (max-width: 1270px) {
                         width: 550px;
-                        _height: 170px;
                     }
 
                     @media only screen and (max-width: 1010px) {
                         flex-direction: column;
                         width: 350px;
-                        _height: 280px;
                     }
 
                     @media only screen and (max-width: 690px) and (min-width: 320px) {
                         width: 280px;
-                        _height: 320px;
                     }
 
                     .imgMeal {

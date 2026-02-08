@@ -10,7 +10,6 @@ class Meal {
     ingredients = "defaultIngredients";
     inBasket = false;
     inBasketCounter = 0;
-    iconAddToBasket = "<img src='./assets/icons/add-to-basket-default.png' alt='Button add to basket'>";
 
     // #endregion
 
@@ -367,23 +366,27 @@ function deleteBasket(){
     document.getElementById("menuBarMobile").classList.remove("hideMenuBar");
 };
 
+// fügt close button bei mobile version hinzu
 function addCloseButton(){
     const closeButtonContainer = document.getElementById("buttonCloseContainer");
     closeButtonContainer.innerHTML = templateCloseButtonBasket();
 };
 
+// rendert warenkorb nach bestellung neu
+// macht warenkorb sichtbar in mobile version und lässt menu bar verschwinden
 function openBasket(){
     if (!basketIsShown) {
         renderSectionBasket();
         renderEmptyBasket();
     };
-    
+
     document.getElementById("basketFrame").classList.remove("basketFrameHide");
     document.getElementById("menuBarMobile").classList.add("hideMenuBar");
     
     addCloseButton();
 };
 
+// lässt warenkorb verschwinden, macht menu bar wieder sichtbar
 function closeBasket(){
     document.getElementById("basketFrame").classList.add("basketFrameHide");
     document.getElementById("menuBarMobile").classList.remove("hideMenuBar");
